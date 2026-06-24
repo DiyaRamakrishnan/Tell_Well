@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tellwell: Can dogs really smell cancer?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF6EE;
+    --cream-deep: #F3EBDC;
+    --ink: #2B2420;
+    --ink-soft: #5A4F44;
+    --rust: #B5512E;
+    --rust-deep: #8F3F23;
+    --sage: #5C7A5E;
+    --sage-deep: #44604A;
+    --tan: #E8DCC8;
+    --leather: #8B6F4E;
+    --line: rgba(43,36,32,0.14);
+    --watch: #C98A2C;
+    --now: #B5512E;
+    --routine: #5C7A5E;
+    --shadow: 0 8px 24px rgba(43,36,32,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--leather);
+  }
+
+  /* ---------- visible focus ---------- */
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2.5px solid var(--rust);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ================= NAV ================= */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(251,246,238,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces',serif;
+    font-size:21px;
+    font-weight:600;
+    text-decoration:none;
+  }
+  .brand svg{width:30px;height:30px;flex-shrink:0;}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    transition:color .15s;
+  }
+  .nav-links a:hover{color:var(--rust);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed;
+      top:0;
+      left:0;right:0;
+      background:var(--cream);
+      flex-direction:column;
+      gap:0;
+      padding:80px 28px 18px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-100%);
+      transition:transform .25s ease;
+      visibility:hidden;
+    }
+    .nav-links.open{transform:translateY(0);visibility:visible;}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);}
+    .nav-toggle{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:38px;height:38px;
+      background:none;border:1px solid var(--line);border-radius:8px;
+      cursor:pointer;
+    }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    padding:76px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px,5.2vw,60px);
+    line-height:1.04;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--rust);
+    font-weight:500;
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--rust);color:var(--cream);}
+  .btn-primary:hover{background:var(--rust-deep);transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);}
+
+  .hero-fact{
+    margin-top:34px;
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+  .fact{
+    border-left:2px solid var(--rust);
+    padding-left:12px;
+  }
+  .fact b{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+  }
+  .fact span{
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  /* hero illustration */
+  .hero-art{
+    display:flex;
+    justify-content:center;
+  }
+  .hero-art svg{
+    width:100%;
+    max-width:380px;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:260px;margin:0 auto 8px;}
+  }
+
+  /* ================= SECTION SHELL ================= */
+  section{padding:76px 0;}
+  .section-head{
+    max-width:620px;
+    margin-bottom:44px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,38px);
+    margin-top:10px;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:var(--ink-soft);
+    font-size:16.5px;
+  }
+
+  .band-tan{background:var(--cream-deep);}
+
+  /* ================= HOW TO CHECK ================= */
+  .routine-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .routine-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 24px;
+  }
+  .routine-card .glyph{width:40px;height:40px;color:var(--sage);margin-bottom:14px;}
+  .routine-card h3{font-size:19px;margin-bottom:8px;}
+  .routine-card p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  @media (max-width:760px){
+    .routine-grid{grid-template-columns:1fr;}
+  }
+
+  /* ================= LEGEND ================= */
+  .legend{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:46px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13.5px;
+    font-weight:600;
+    background:var(--cream);
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:999px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .dot.routine{background:var(--routine);}
+  .dot.watch{background:var(--watch);}
+  .dot.now{background:var(--now);}
+
+  /* ================= FIELD GUIDE ================= */
+  .guide-nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+    position:sticky;
+    top:78px;
+    z-index:10;
+    background:linear-gradient(var(--cream) 80%, transparent);
+    padding:10px 0;
+  }
+  .guide-nav a{
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:999px;
+    background:var(--cream);
+    white-space:nowrap;
+    transition:.15s;
+  }
+  .guide-nav a:hover{border-color:var(--rust);color:var(--rust);}
+
+  .category{
+    margin-bottom:64px;
+  }
+  .category-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:26px;
+    padding-bottom:16px;
+    border-bottom:2px solid var(--ink);
+  }
+  .category-head svg{width:46px;height:46px;flex-shrink:0;color:var(--rust);}
+  .category-head h3{font-size:24px;}
+  .category-head .count{
+    margin-left:auto;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  .symptom-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  @media (max-width:760px){
+    .symptom-grid{grid-template-columns:1fr;}
+  }
+
+  .symptom-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 22px 20px;
+    box-shadow:var(--shadow);
+  }
+  .symptom-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .symptom-top h4{
+    font-family:'Fraunces',serif;
+    font-size:18.5px;
+    font-weight:600;
+    margin:0;
+  }
+  .tag{
+    flex-shrink:0;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:5px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .tag.routine{background:rgba(92,122,94,0.14);color:var(--sage-deep);}
+  .tag.watch{background:rgba(201,138,44,0.16);color:#8a5f1b;}
+  .tag.now{background:rgba(181,81,46,0.14);color:var(--rust-deep);}
+
+  .symptom-card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .symptom-card .why{
+    font-size:13.5px;
+    color:var(--ink);
+    background:var(--cream-deep);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-top:8px;
+  }
+  .symptom-card .why b{color:var(--rust-deep);font-weight:700;}
+
+  /* ================= ABOUT ================= */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:54px;
+    align-items:start;
+  }
+  .about-grid blockquote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:23px;
+    line-height:1.4;
+    color:var(--ink);
+    margin:0;
+    padding-left:22px;
+    border-left:3px solid var(--rust);
+  }
+  .about-grid blockquote cite{
+    display:block;
+    margin-top:14px;
+    font-style:normal;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--leather);
+  }
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:32px;}
+  }
+
+  /* ================= CTA STRIP ================= */
+  .cta-strip{
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:24px;
+    padding:48px 44px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+  .cta-strip h2{color:var(--cream);font-size:clamp(24px,3vw,32px);}
+  .cta-strip p{color:rgba(251,246,238,0.72);margin-top:8px;max-width:420px;font-size:15px;}
+  .cta-strip .btn-primary{background:var(--rust);}
+
+  /* ================= FOOTER ================= */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0 50px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  .footer-brand svg{width:22px;height:22px;}
+  .disclaimer{
+    max-width:640px;
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .footer-bottom{
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="23" fill="var(--rust)"/>
+        <path d="M16 21c0-3 2-5 4-5s3 2 3 4-1 3-2 4M32 21c0-3-2-5-4-5s-3 2-3 4 1 3 2 4" stroke="var(--cream)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="24" cy="29" rx="7" ry="6" fill="var(--cream)"/>
+        <circle cx="21" cy="28" r="1.4" fill="var(--rust)"/>
+        <circle cx="27" cy="28" r="1.4" fill="var(--rust)"/>
+        <path d="M22 32c1 1 3 1 4 0" stroke="var(--rust)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+      Tellwell
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#science">How it works</a></li>
+      <li><a href="#guide">The research</a></li>
+      <li><a href="#catch">The catch</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 5h16M2 10h16M2 15h16" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">The science of canine scent detection</span>
+        <h1>Dogs can be trained to smell cancer. <em>Here's what that means.</em></h1>
+        <p class="hero-sub">For decades, researchers have trained dogs to sniff out cancer in breath, urine, and blood, sometimes with really high accuracy. This page goes through how that research actually works, what it's found so far, and why your own dog at home isn't picking up on anything like this.</p>
+        <div class="hero-actions">
+          <a href="#science" class="btn btn-primary">See how it works</a>
+          <a href="#guide" class="btn btn-ghost">Browse the research</a>
+        </div>
+        <div class="hero-fact">
+          <div class="fact"><b>1989</b><span>first documented case of a dog detecting cancer</span></div>
+          <div class="fact"><b>10,000x</b><span>more scent receptors than the human nose</span></div>
+          <div class="fact"><b>0</b><span>detection dogs used in actual clinical diagnosis today</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="180" cy="180" r="172" fill="var(--tan)" opacity="0.55"/>
+          <!-- dog body, alert sitting pose -->
+          <path d="M122 282c-2-26 2-52 14-70 10-15 24-24 44-24s34 9 44 24c12 18 16 44 14 70" stroke="var(--ink)" stroke-width="3" fill="var(--cream-deep)" stroke-linejoin="round"/>
+          <!-- front legs -->
+          <path d="M150 252v32M172 258v30" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M196 258v30M214 252v32" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <!-- head -->
+          <path d="M150 178c0-32 12-58 32-58s32 26 32 58c0 18-14 30-32 30s-32-12-32-30z" stroke="var(--ink)" stroke-width="3" fill="var(--cream-deep)" stroke-linejoin="round"/>
+          <!-- ears, alert -->
+          <path d="M156 132c-9-23-6-42 6-46 9 9 12 28 9 45z" stroke="var(--ink)" stroke-width="3" fill="var(--rust)" opacity="0.85" stroke-linejoin="round"/>
+          <path d="M208 132c9-23 6-42-6-46-9 9-12 28-9 45z" stroke="var(--ink)" stroke-width="3" fill="var(--rust)" opacity="0.85" stroke-linejoin="round"/>
+          <!-- eyes -->
+          <circle cx="168" cy="148" r="3.2" fill="var(--ink)"/>
+          <circle cx="196" cy="148" r="3.2" fill="var(--ink)"/>
+          <!-- snout -->
+          <ellipse cx="182" cy="172" rx="11" ry="8" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.4"/>
+          <ellipse cx="182" cy="169" rx="5.5" ry="4" fill="var(--ink)"/>
+          <!-- tail, attentive curve -->
+          <path d="M236 238c20-2 36-18 34-38" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- magnifying glass motif over chest, "looking closer" -->
+          <circle cx="182" cy="222" r="21" stroke="var(--rust)" stroke-width="3" fill="rgba(181,81,46,0.08)"/>
+          <line x1="197" y1="237" x2="211" y2="251" stroke="var(--rust)" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="science" class="band-tan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>It comes down to chemistry and a lot of repetition.</h2>
+        <p>Tumors change a body's chemistry, and that shows up as trace compounds in breath, sweat, urine, and blood. Dogs aren't reading anyone's mood or behavior here. They're trained to recognize one specific scent, the same way you'd train a dog to recognize anything else.</p>
+      </div>
+      <div class="routine-grid">
+        <div class="routine-card">
+          <svg class="glyph" viewBox="0 0 40 40" fill="none"><path d="M12 24c0-8 4-16 8-16s8 8 8 16" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="30" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>The scent is real chemistry</h3>
+          <p>Cancer cells run their metabolism differently than healthy ones, and that difference releases compounds into breath, urine, and blood that weren't there before. Researchers call this a person's "volatilome." It shows up before a tumor is even big enough to see on a scan.</p>
+        </div>
+        <div class="routine-card">
+          <svg class="glyph" viewBox="0 0 40 40" fill="none"><rect x="9" y="14" width="22" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 18h22" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>Training is double-blind</h3>
+          <p>A typical study sets up several sample boxes: one with cancer-positive material, the rest controls. The dog only gets rewarded for picking the right one. Neither the dog nor the handler knows which box that is ahead of time.</p>
+        </div>
+        <div class="routine-card">
+          <svg class="glyph" viewBox="0 0 40 40" fill="none"><path d="M20 8v8M20 24v8M10 20h8M22 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>One scent, one dog, months of work</h3>
+          <p>Dogs usually train on a single cancer type at a time, using hundreds of samples over months or longer. A dog trained to recognize lung cancer breath samples can't just detect breast or bladder cancer too. Each one gets learned separately, from scratch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIELD GUIDE ================= -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The research</span>
+        <h2>What's actually been studied, and how well it held up</h2>
+        <p>The numbers below come from individual published studies, almost all with small sample sizes and just one trained dog or a small team. None of these have been independently repeated at scale yet, so treat them as a promising early signal, not a finished test.</p>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot routine"></span>Multiple studies, consistent results</span>
+        <span class="legend-item"><span class="dot watch"></span>Limited evidence, single study</span>
+        <span class="legend-item"><span class="dot now"></span>Anecdotal or very preliminary</span>
+      </div>
+
+      <nav class="guide-nav" aria-label="Jump to category">
+        <a href="#cat-lung">Lung cancer</a>
+        <a href="#cat-breast">Breast cancer</a>
+        <a href="#cat-colorectal">Colorectal cancer</a>
+        <a href="#cat-pancreatic">Pancreatic cancer</a>
+        <a href="#cat-urogenital">Bladder, prostate &amp; cervical</a>
+        <a href="#cat-other">Ovarian, blood &amp; skin</a>
+      </nav>
+
+      <!-- LUNG -->
+      <div class="category" id="cat-lung">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><path d="M18 12c-4 0-8 4-8 14s2 14 6 14 4-6 4-12V12zM28 12c4 0 8 4 8 14s-2 14-6 14-4-6-4-12V12z" stroke="currentColor" stroke-width="2.4"/><path d="M23 10v8" stroke="currentColor" stroke-width="2.4"/></svg>
+          <h3>Lung cancer</h3>
+          <span class="count">studied via breath &amp; urine</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Breath samples, 2006 pilot study</h4><span class="tag routine">Multiple studies</span></div>
+            <p>Trained dogs told apart the breath of people with lung cancer from healthy people in a double-blind setup. It was one of the earliest real tests of the idea.</p>
+            <div class="why"><b>Result:</b> very high accuracy, and it's a big part of why this whole research area took off afterward.</div>
+          </div>
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Urine samples, year-long training study</h4><span class="tag watch">Limited evidence</span></div>
+            <p>Two dogs trained for a full year were tested on whether they could flag lung cancer from urine alone, which turned out to be a harder signal than breath.</p>
+            <div class="why"><b>Result:</b> 45–73% accuracy. Well above chance, but that's a big range, and it shows how much this depends on the individual dog and conditions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BREAST -->
+      <div class="category" id="cat-breast">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><circle cx="23" cy="23" r="15" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="23" r="6" stroke="currentColor" stroke-width="2.4"/></svg>
+          <h3>Breast cancer</h3>
+          <span class="count">studied via urine</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Urine samples, 200-patient study</h4><span class="tag watch">Limited evidence</span></div>
+            <p>One trained dog was tested against urine from breast cancer patients, other cancer patients, and healthy volunteers, across 40 double-blind runs.</p>
+            <div class="why"><b>Result:</b> 100% sensitivity and specificity. That's a striking number, but it's one dog and one team, which is exactly why this needs to be repeated by someone else before it means much.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLORECTAL -->
+      <div class="category" id="cat-colorectal">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><path d="M12 18c0-4 4-6 8-6s6 3 6 6-3 5-3 9 4 5 8 5 5-3 5-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <h3>Colorectal cancer</h3>
+          <span class="count">studied via breath &amp; stool</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Breath &amp; stool samples</h4><span class="tag routine">Multiple studies</span></div>
+            <p>A trained dog picked out colorectal cancer from breath and watery stool samples with high accuracy, including early-stage cases.</p>
+            <div class="why"><b>Result:</b> accuracy held up even when the comparison samples included gut inflammation or non-cancerous colorectal disease. That matters, because those conditions usually trip up other screening methods.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANCREATIC -->
+      <div class="category" id="cat-pancreatic">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><path d="M10 22c4-6 10-9 16-8 5 1 9 5 10 10-5 2-10 1-14-2-2 4-1 9 2 12-6 1-12-3-14-8z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <h3>Pancreatic cancer</h3>
+          <span class="count">the honest gap in this research</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>No solid dog-detection study exists yet</h4><span class="tag now">Evidence gap</span></div>
+            <p>Pancreatic cancer shows up a lot in review articles as something dogs have "reportedly" detected. But when you trace those references back, they lead to vague mentions, not an actual published study with real numbers.</p>
+            <div class="why"><b>Why it's worth saying plainly:</b> pancreatic cancer is exactly the case where early scent detection would matter most, since it's usually caught late and outcomes are poor. That's why this gap is worth pointing out instead of glossing over with a vague citation.</div>
+          </div>
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>The closest real result uses roundworms, not dogs</h4><span class="tag watch">Different species</span></div>
+            <p>The strongest published result for early-stage pancreatic cancer scent detection comes from a study using <em>C. elegans</em> roundworms, which move toward or away from odor sources in a lab dish.</p>
+            <div class="why"><b>Result:</b> a completely different method, but worth including because it shows the same underlying idea holds. Pancreatic cancer does change scent in a detectable way, even though dogs aren't the ones proving it here.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="category" id="cat-urogenital">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><circle cx="23" cy="20" r="9" stroke="currentColor" stroke-width="2.4"/><path d="M23 29v8M18 37h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <h3>Bladder, prostate &amp; cervical</h3>
+          <span class="count">studied via urine &amp; biopsy samples</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Bladder cancer, urine samples</h4><span class="tag routine">Multiple studies</span></div>
+            <p>Across studies spanning the last decade, trained dogs picked out the urine of bladder cancer patients at nearly three times the rate you'd expect by chance.</p>
+            <div class="why"><b>Result:</b> consistently above chance, but "well above chance" is still a long way from the accuracy you'd actually need for a screening test.</div>
+          </div>
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Cervical cancer, urine pilot study</h4><span class="tag watch">Limited evidence</span></div>
+            <p>A highly trained dog was tested on urine from cervical cancer and pre-cancerous lesion patients, run against multiple controls each trial.</p>
+            <div class="why"><b>Result:</b> the researchers concluded dog-based screening could become a non-invasive, cheap option for cervical cancer, but they were upfront that this was a pilot, not a finished method.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTHER -->
+      <div class="category" id="cat-other">
+        <div class="category-head">
+          <svg viewBox="0 0 46 46" fill="none"><path d="M23 10c6 8 10 15 10 20a10 10 0 01-20 0c0-5 4-12 10-20z" stroke="currentColor" stroke-width="2.4"/></svg>
+          <h3>Ovarian, blood &amp; skin</h3>
+          <span class="count">studied via blood, tissue &amp; biopsy samples</span>
+        </div>
+        <div class="symptom-grid">
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Blood serum, 2019 beagle study</h4><span class="tag watch">Limited evidence</span></div>
+            <p>Four clicker-trained beagles were tested on whether they could tell normal blood serum apart from serum from lung cancer patients.</p>
+            <div class="why"><b>Result:</b> three of the four dogs got cancer samples right 96.7% of the time, and normal samples right 97.5% of the time. One of the best accuracy rates reported anywhere in this field, and also a good reminder that individual dogs vary a lot (the fourth dog just wasn't into it that day).</div>
+          </div>
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>Ovarian tumors, sample &amp; blood studies</h4><span class="tag watch">Limited evidence</span></div>
+            <p>A small number of published studies have trained dogs to detect ovarian tumors by sniffing patient tumor and blood samples.</p>
+            <div class="why"><b>Result:</b> promising, but the studies are few and far between. Ovarian cancer is hard to screen for by any method, which is probably why people keep coming back to this approach.</div>
+          </div>
+          <div class="symptom-card">
+            <div class="symptom-top"><h4>The original case, 1989</h4><span class="tag now">Anecdotal</span></div>
+            <p>This whole field traces back to a single case report: a dog kept worrying at a mole on its handler's leg, and the mole turned out to be melanoma.</p>
+            <div class="why"><b>Result:</b> a real, documented event, but it's one dog and one case, decades before any controlled study existed. It's the spark that started this research, not evidence for anything on its own.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="catch" class="band-tan">
+    <div class="wrap about-grid">
+      <blockquote>
+        "Until much more research and training is done, it is not yet accurate enough, nor practical."
+        <cite>A cancer-center oncologist, on clinical use of detection dogs</cite>
+      </blockquote>
+      <div>
+        <span class="eyebrow">The catch</span>
+        <h2 style="margin-top:10px;font-size:30px;">Promising research isn't the same as a working test.</h2>
+        <p style="margin-top:16px;color:var(--ink-soft);">No hospital sends your samples to a dog, and the main reason is that nobody's independently repeated the strongest results at scale yet. One trained dog hitting 97% accuracy in a lab is a real finding, but medicine needs that result to show up again across different labs, dogs, and patient groups before it's something anyone can actually rely on.</p>
+        <p style="margin-top:14px;color:var(--ink-soft);">Dogs also vary a lot in how good they are at this and how consistent they stay. Training takes months to a year for each scent, dogs get tired or lose interest, and one great result from one exceptional dog doesn't mean "dogs can detect cancer" works as a repeatable method.</p>
+        <p style="margin-top:14px;color:var(--ink-soft);">The more realistic path forward probably isn't using dogs as the actual test. It's figuring out exactly which compounds the dogs are picking up on, then building a chemical sensor that detects those same compounds directly. That's the idea behind electronic "e-nose" devices that are in development now, basically trying to do what a dog's nose does without needing the dog.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Frequently asked</span>
+        <h2>The questions this research actually raises</h2>
+      </div>
+      <div class="symptom-grid" style="grid-template-columns:1fr;max-width:760px;gap:14px;">
+        <div class="symptom-card">
+          <div class="symptom-top"><h4>Can my own dog tell if I have cancer?</h4></div>
+          <p>Not in a way you could actually rely on. Detection dogs train for months on hundreds of controlled samples to learn one specific scent. If your pet is sniffing you more or acting different, it's a lot more likely to be about routine, stress, or your diet than anything diagnostic.</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-top"><h4>So why do dogs sometimes seem to "know"?</h4></div>
+          <p>There are a few documented cases of untrained pet dogs pawing or sniffing at one spot over and over, and it turning out to be cancerous. The 1989 case that kicked off this whole field is the most famous one. These are real, but they're anecdotes. One striking story isn't the same as proof that dogs can reliably do this.</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-top"><h4>Will this ever become an actual medical test?</h4></div>
+          <p>Maybe, but probably not as dogs sitting in clinics. Most researchers in this space treat canine detection as proof that the idea works, and see the real future in chemical sensors instead, since those can be standardized and used the same way every time, which a dog can't always guarantee.</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-top"><h4>Are any other animals being studied for this?</h4></div>
+          <p>Yes, actually. Rodents, insects, and roundworms have all been tested for the same kind of scent detection, and several have hit accuracy rates above 80% in early studies. Dogs aren't special here. They're just the ones that have been studied the most.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section>
+    <div class="wrap">
+      <div class="cta-strip">
+        <div>
+          <h2>The real takeaway isn't about your dog.</h2>
+          <p>It's that cancer changes your body's chemistry early, often before symptoms even show up. That's the part worth paying attention to, no matter what ends up detecting it.</p>
+        </div>
+        <a href="#science" class="btn btn-primary">Revisit the science</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" fill="var(--rust)"/><ellipse cx="24" cy="29" rx="7" ry="6" fill="var(--cream)"/></svg>
+        Tellwell
+      </div>
+      <p class="disclaimer">Tellwell is an educational resource about canine scent-detection research. It's not a diagnostic tool. Nothing on this page can tell you or anyone else whether they have cancer, including your own dog's behavior toward you. Canine cancer detection is still an active, unproven research area with no real clinical use yet. If you have health concerns, talk to a doctor.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>A field guide to the research, not a guide to your dog's mood.</span>
+      <span>Sources: published canine olfaction studies, cancer research centers, veterinary literature</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
